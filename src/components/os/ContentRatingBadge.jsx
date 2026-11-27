@@ -4,17 +4,6 @@ import { cn } from '@/lib/utils';
 
 export default function ContentRatingBadge({ rating, size = 'sm', className }) {
   const m = getRatingMeta(rating);
-  const sizes = {
-    sm: 'text-[10px] px-1.5 py-0.5',
-    md: 'text-xs px-2 py-0.5',
-    lg: 'text-sm px-2.5 py-1',
-  };
-  return (
-    <span
-      className={cn('inline-flex items-center rounded-full border font-semibold whitespace-nowrap', m.color, sizes[size], className)}
-      title={m.description}
-    >
-      {m.label}
-    </span>
-  );
+  const sizes = { sm: 'text-[10px] px-1.5 py-0.5', md: 'text-xs px-2 py-0.5', lg: 'text-sm px-2.5 py-1' };
+  return <span className={cn('inline-flex items-center rounded-full border font-semibold whitespace-nowrap', m.color, sizes[size], className)} title={m.description}>{m.label}</span>;
 }
